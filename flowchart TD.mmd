@@ -1,0 +1,17 @@
+flowchart TD
+        A[Receive Premium Payment]
+
+        A --> B[Check Outstanding Days]
+        B --> C{Over 365 Days?}
+        C -->|No| D[Normal Renewal Process]
+        C -->|Yes| E[Customer in Blacklist]
+        E --> F[Generate UW Work Queue]
+        F --> G[UW Review]
+        G --> H{Approve Reinstate?}
+        H -->|Yes| I[Remove Blacklist]
+        I --> J[Reinstate Policy]
+        J --> K[Accept Premium]
+        K --> L[End]
+        H -->|No| M[Keep Blacklist]
+        M --> N[Reject or Refund Premium]
+        N --> L
